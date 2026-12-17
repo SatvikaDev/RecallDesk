@@ -7,6 +7,14 @@ from hindsight_client import Hindsight
 
 # Load environment variables
 load_dotenv()
+for key in [
+    "GROQ_API_KEY",
+    "HINDSIGHT_API_KEY",
+    "HINDSIGHT_BASE_URL",
+    "HINDSIGHT_BANK_ID"
+]:
+    if key in st.secrets:
+        os.environ[key] = str(st.secrets[key])
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 HINDSIGHT_API_KEY = os.getenv("HINDSIGHT_API_KEY")
